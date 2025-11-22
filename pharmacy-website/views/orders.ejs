@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+<h2 class="mb-4">My Orders</h2>
+
+<% if (orders.length === 0) { %>
+  <div class="alert alert-info">
+    You haven't placed any orders yet. <a href="/products">Browse products</a> to get started!
+  </div>
+<% } else { %>
+
+  <div class="table-responsive">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Date</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% orders.forEach(order => { %>
+          <tr>
+            <td><%= order._id.toString().substring(0, 8) %></td>
+            <td><%= new Date(order.createdAt).toLocaleDateString() %></td>
+            <td><%= order.totalQty %> item(s)</td>
+            <td>₹<%= order.totalPrice %></td>
+            <td>
+              <span class="badge bg-<%= order.status === 'delivered' ? 'success' : order.status === 'cancelled' ? 'danger' : 'warning' %>">
+                <%= order.status %>
+              </span>
+            </td>
+            <td>
+              <a href="/orders/<%= order._id %>" class="btn btn-sm btn-outline-primary">View Details</a>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+<% } %>
+
+<%- include('partials/footer') %>
+

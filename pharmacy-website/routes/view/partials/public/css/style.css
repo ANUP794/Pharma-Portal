@@ -1,0 +1,30 @@
+body { 
+  background: #f8fafc; 
+  font-family: Arial, sans-serif;
+}
+
+.product-img {
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px 12px 0 0;
+}
+
+.product-detail-img {
+  height: 400px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.card {
+  border-radius: 12px;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+footer {
+  background: #fff;
+  margin-top: 30px;
+}

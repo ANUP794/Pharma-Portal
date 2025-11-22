@@ -1,0 +1,120 @@
+<%- include('partials/header') %>
+
+<!-- Breadcrumbs -->
+<div class="container mt-3">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="/">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Cart</li>
+    </ol>
+  </nav>
+</div>
+
+<!-- Cart Content -->
+<div class="container mt-4">
+  <div class="row">
+    <!-- Left Panel - Cart Items -->
+    <div class="col-lg-8 mb-4">
+      <div class="cart-panel">
+        <!-- Cart Header -->
+        <div class="cart-header">
+          <h4 class="cart-title"><%= totalQty || 0 %> Item<%= (totalQty || 0) !== 1 ? 's' : '' %> in your Cart</h4>
+          <a href="#" class="saved-later-link">
+            <span class="heart-icon">❤️</span>
+            <span>Saved for Later</span>
+          </a>
+        </div>
+
+        <!-- Delivery Info -->
+        <div class="delivery-info">
+          <span class="location-icon">📍</span>
+          <span class="delivery-text">Deliver to :</span>
+          <select class="pincode-select-cart">
+            <option>Select Pincode</option>
+            <option>110001</option>
+            <option>400001</option>
+            <option>560001</option>
+          </select>
+        </div>
+
+        <!-- Cart Items or Empty State -->
+        <% if (items.length === 0) { %>
+          <div class="empty-cart-container">
+            <div class="empty-cart-illustration">
+              <svg viewBox="0 0 200 200" class="empty-cart-svg">
+                <rect x="40" y="60" width="120" height="100" rx="5" fill="#e0f2fe" stroke="#94a3b8" stroke-width="2"/>
+                <rect x="50" y="70" width="100" height="80" rx="3" fill="#f1f5f9"/>
+                <path d="M60 50 L80 30 L120 30 L140 50" stroke="#94a3b8" stroke-width="2" fill="none"/>
+                <circle cx="70" cy="45" r="3" fill="#ef4444"/>
+                <path d="M70 40 Q70 35 75 35 Q80 35 80 40" stroke="#ef4444" stroke-width="1.5" fill="none"/>
+                <!-- Swirling lines -->
+                <path d="M30 80 Q50 60 70 80 Q90 100 110 80" stroke="#cbd5e1" stroke-width="1.5" fill="none" opacity="0.6"/>
+                <path d="M130 100 Q150 80 170 100 Q150 120 130 100" stroke="#cbd5e1" stroke-width="1.5" fill="none" opacity="0.6"/>
+              </svg>
+            </div>
+            <h5 class="empty-cart-message">Your Medicine/Healthcare cart is empty!</h5>
+            <a href="/products" class="btn btn-primary mt-3">Browse Products</a>
+          </div>
+        <% } else { %>
+          <!-- Cart Items List -->
+          <div class="cart-items-list">
+            <% items.forEach(i => { %>
+              <div class="cart-item-card">
+                <div class="cart-item-image">
+                  <img src="<%= i.image || '/img/placeholder.png' %>" alt="<%= i.name %>">
+                </div>
+                <div class="cart-item-details">
+                  <h6 class="cart-item-name"><%= i.name %></h6>
+                  <p class="cart-item-price">₹<%= i.price %> per unit</p>
+                  <div class="cart-item-actions">
+                    <div class="quantity-controls">
+                      <form action="/cart/remove/<%= i.id %>" method="POST" style="display:inline">
+                        <button type="submit" class="qty-btn">-</button>
+                      </form>
+                      <span class="qty-value"><%= i.qty %></span>
+                      <form action="/cart/add/<%= i.id %>" method="POST" style="display:inline">
+                        <button type="submit" class="qty-btn">+</button>
+                      </form>
+                    </div>
+                    <form action="/cart/clear/<%= i.id %>" method="POST" style="display:inline">
+                      <button type="submit" class="remove-btn">Remove</button>
+                    </form>
+                  </div>
+                </div>
+                <div class="cart-item-total">
+                  <span class="item-total-price">₹<%= i.subtotal %></span>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- Right Panel - Cart Summary -->
+    <div class="col-lg-4">
+      <div class="cart-summary-panel">
+        <h5 class="summary-title">Cart total</h5>
+        <div class="summary-amount">
+          ₹<%= (totalPrice || 0).toFixed(2) %>
+        </div>
+        <% if (items.length === 0) { %>
+          <button class="checkout-btn disabled" disabled>Proceed to Checkout</button>
+        <% } else { %>
+          <% if (typeof userId !== 'undefined' && userId) { %>
+            <a href="/checkout" class="checkout-btn">Proceed to Checkout</a>
+          <% } else { %>
+            <a href="/login" class="checkout-btn">Login to Checkout</a>
+          <% } %>
+        <% } %>
+        
+        <!-- Additional Info -->
+        <div class="summary-info">
+          <p class="info-text">You will be able to review your order before payment</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
